@@ -1,0 +1,365 @@
+:root {
+  --bg: #0b1117;
+  --panel: #111b24;
+  --panel-soft: #162330;
+  --line: #2a3a47;
+  --text: #e7eef5;
+  --muted: #91a4b5;
+  --accent: #1dd1a1;
+  --accent-strong: #13b88b;
+  --warning: #f4c95d;
+  --danger: #ff6b6b;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    linear-gradient(135deg, rgba(29, 209, 161, 0.08), transparent 34%),
+    radial-gradient(circle at top right, rgba(244, 201, 93, 0.08), transparent 28%),
+    var(--bg);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 27, 36, 0.88);
+  box-shadow: 0 18px 48px var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+.status-badge {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid rgba(29, 209, 161, 0.4);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(29, 209, 161, 0.08);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.control-panel,
+.report-panel {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 27, 36, 0.92);
+  box-shadow: 0 14px 36px var(--shadow);
+}
+
+.api-key-panel {
+  margin-bottom: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(22, 35, 48, 0.72);
+}
+
+.api-key-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.api-key-status {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(244, 201, 93, 0.38);
+  border-radius: 999px;
+  color: var(--warning);
+  background: rgba(244, 201, 93, 0.08);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.api-key-status.is-set {
+  border-color: rgba(29, 209, 161, 0.42);
+  color: var(--accent);
+  background: rgba(29, 209, 161, 0.08);
+}
+
+.api-key-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto auto;
+  gap: 10px;
+}
+
+.api-key-guide {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.field-group label {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.date-field {
+  max-width: 280px;
+  margin-bottom: 18px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+input,
+textarea,
+.report-output {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--panel-soft);
+  outline: none;
+}
+
+input {
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+textarea {
+  min-height: 340px;
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.55;
+  font-family: "Consolas", "D2Coding", "Malgun Gothic", monospace;
+  font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 209, 161, 0.14);
+}
+
+.button-row,
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.button-row {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 800;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.primary-button {
+  background: var(--accent-strong);
+}
+
+.primary-button:hover {
+  background: var(--accent);
+}
+
+.secondary-button {
+  border-color: var(--line);
+  background: #1c2a36;
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+}
+
+.danger-button {
+  border-color: rgba(255, 107, 107, 0.35);
+  color: #ffd5d5;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.danger-button:hover {
+  border-color: var(--danger);
+}
+
+.report-header {
+  margin-bottom: 14px;
+}
+
+.report-mode-notice {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(29, 209, 161, 0.28);
+  border-radius: 8px;
+  color: var(--accent);
+  background: rgba(29, 209, 161, 0.08);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.report-summary-section {
+  margin-bottom: 20px;
+}
+
+.report-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.report-summary-table th,
+.report-summary-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.report-summary-table th {
+  background: rgba(29, 209, 161, 0.08);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.report-summary-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.high-priority-cell {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.report-output {
+  min-height: 300px;
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+.message-area {
+  min-height: 22px;
+  margin: 12px 0 0;
+  color: var(--warning);
+  font-size: 14px;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding: 20px 0;
+  }
+
+  .app-header,
+  .report-header,
+  .api-key-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .control-panel,
+  .report-panel,
+  .app-header {
+    padding: 18px;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-key-row {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row button,
+  .report-header button,
+  .api-key-row button {
+    width: 100%;
+  }
+}

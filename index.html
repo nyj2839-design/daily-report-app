@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureX 일일 업무보고서 자동 생성기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">SecureX 기술지원팀</p>
+        <h1>SecureX일일 업무보고서 자동 생성기</h1>
+      </div>
+      <div class="status-badge">오프라인 화면 실습</div>
+    </header>
+
+    <section class="control-panel" aria-label="보고서 입력 영역">
+      <div class="api-key-panel" aria-label="OpenAI API Key 설정 영역">
+        <div class="api-key-header">
+          <div>
+            <p class="eyebrow">AI 보고서 생성 설정</p>
+            <h2>OpenAI API Key</h2>
+          </div>
+          <span id="apiKeyStatus" class="api-key-status">API Key 미설정</span>
+        </div>
+        <div class="api-key-row">
+          <input type="password" id="apiKeyInput" placeholder="OpenAI API Key를 입력하세요" autocomplete="off">
+          <button type="button" id="saveApiKeyButton" class="secondary-button">API Key 저장</button>
+          <button type="button" id="deleteApiKeyButton" class="danger-button">API Key 삭제</button>
+        </div>
+        <p class="api-key-guide">LocalStorage는 실습용 임시 저장소입니다. 실제 운영 서비스에서는 API Key를 서버에서 관리해야 합니다.</p>
+      </div>
+
+      <div class="field-group date-field">
+        <label for="reportDate">작성일</label>
+        <input type="date" id="reportDate" name="reportDate">
+      </div>
+
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="messengerInput">메신저 대화 내용</label>
+          <textarea id="messengerInput" placeholder="메신저 대화 내용을 붙여넣거나 샘플 데이터를 불러오세요."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="jiraInput">JIRA 업무 데이터</label>
+          <textarea id="jiraInput" placeholder="JIRA CSV 데이터를 붙여넣거나 샘플 데이터를 불러오세요."></textarea>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="loadSampleButton" class="secondary-button">샘플 데이터 불러오기</button>
+        <button type="button" id="localSampleReportButton" class="secondary-button">로컬 샘플 보고서 생성</button>
+        <button type="button" id="generateButton" class="primary-button">AI 보고서 생성</button>
+        <button type="button" id="resetButton" class="danger-button">초기화</button>
+      </div>
+    </section>
+
+    <section class="report-panel" aria-label="보고서 출력 영역">
+      <div class="report-header">
+        <div>
+          <p class="eyebrow">생성 결과</p>
+          <h2 id="reportTitle">보고서 출력 영역</h2>
+        </div>
+        <div class="report-header-actions">
+          <button type="button" id="copyButton" class="secondary-button">보고서 복사</button>
+          <button type="button" id="downloadButton" class="secondary-button">TXT로 다운로드</button>
+        </div>
+      </div>
+      <div id="reportModeNotice" class="report-mode-notice">보고서 생성 방식: 대기</div>
+      <div id="reportSummarySection" class="report-summary-section">
+        <p id="summaryPlaceholder" class="summary-placeholder">보고서 생성 후 업무 현황 요약표가 여기에 표시됩니다.</p>
+        <table id="reportSummaryTable" class="report-summary-table" aria-label="업무 현황 요약표"></table>
+      </div>
+      <pre id="reportBodyOutput" class="report-output">로컬 샘플 보고서 생성 또는 AI 보고서 생성 버튼을 누르면 이 영역에 업무보고서 초안이 표시됩니다.</pre>
+      <p id="reportTimestamp" class="report-timestamp"></p>
+      <p id="messageArea" class="message-area" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
